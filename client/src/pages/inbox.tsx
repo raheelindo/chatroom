@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Send, Loader2 } from "lucide-react";
 import { formatRelativeTime, cn } from "@/lib/utils";
-import type { Conversation, MessageWithUser } from "@shared/schema";
+import type { Conversation, MessageWithUser, AnonymousUser } from "@shared/schema";
 import { useLocation } from "wouter";
 
 export default function Inbox() {
@@ -19,7 +19,7 @@ export default function Inbox() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Get current user
-  const { data: currentUser } = useQuery({
+  const { data: currentUser } = useQuery<AnonymousUser>({
     queryKey: ["/api/users/current"],
   });
 
